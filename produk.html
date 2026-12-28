@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk — PetCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>Katalog Kebutuhan Hewan Peliharaan</h2>
+        </div>
+
+        <div class="filter-bar" id="filter-bar"></div>
+        <div class="grid" id="product-grid"></div>
+    </div>
+
+    <footer>&copy; 2026 PetCare — E-Commerce Hewan Peliharaan</footer>
+
+    <script src="js/store.js"></script>
+    <script>
+        (async function () {
+            await PetCare.init();
+            PetCare.renderCustomerNav("produk");
+
+            const allowed = ["Semua", "Makanan", "Snack", "Mainan", "Perawatan", "Aksesoris"];
+            const params = new URLSearchParams(window.location.search);
+            let activeKat = params.get("kategori") || "Semua";
+            if (!allowed.includes(activeKat)) activeKat = "Semua";
+
+            function render() {
+                const filterBar = document.getElementById("filter-bar");
+                filterBar.innerHTML = allowed.map(kat => {
+                    const href = kat === "Semua" ? "produk.html" : "produk.html?kategori=" + encodeURIComponent(kat);
+                    return `<a href="${href}" class="filter-pill ${activeKat === kat ? "active" : ""}">${PetCare.escapeHtml(kat)}</a>`;
+                }).join("");
+
+                const products = PetCare.getProducts(activeKat);
+                const grid = document.getElementById("product-grid");
+                if (products.length === 0) {
+                    grid.innerHTML = `<div class="alert alert-info" style="grid-column: 1 / -1;">Belum ada produk pada kategori ini.</div>`;
+                    return;
+                }
+
+                grid.innerHTML = products.map(row => `
+                    <div class="card">
+                        <div class="card-img">${PetCare.escapeHtml(row.ikon)}</div>
+                        <div class="card-body">
+                            <span class="badge-cat">${PetCare.escapeHtml(row.kategori)}</span>
+                            <div class="card-title">${PetCare.escapeHtml(row.nama_produk)}</div>
+                            <div class="card-price">${PetCare.formatRupiah(row.harga)}</div>
+                            <div class="card-stock">Stok tersedia: ${parseInt(row.stok, 10)}</div>
+                            <div class="card-actions">
+                                <a href="detail.html?id=${parseInt(row.id, 10)}" class="btn btn-outline btn-sm">Detail</a>
+                                ${parseInt(row.stok, 10) > 0
+                                    ? `<button type="button" class="btn btn-primary btn-sm" onclick="PetCare.handleQuickAddToCart(${parseInt(row.id, 10)}, 1)">+ Keranjang</button>`
+                                    : `<button type="button" class="btn btn-sm" disabled style="background:#cbd5e1;">Habis</button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            render();
+        })();
+    </script>
+</body>
+</html>

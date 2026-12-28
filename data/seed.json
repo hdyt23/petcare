@@ -1,0 +1,81 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nama": "Admin PetCare",
+      "email": "admin@petcare.com",
+      "password": "admin123",
+      "alamat": "Kantor Pusat PetCare Jakarta",
+      "no_hp": "081200000001",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "nama": "Zafran",
+      "email": "zafran@email.com",
+      "password": "123456",
+      "alamat": "Jl. Raya Bogor No. 45, Depok",
+      "no_hp": "081234567890",
+      "role": "customer"
+    }
+  ],
+  "produk": [
+    {
+      "id": 1,
+      "nama_produk": "Whiskas Adult Tuna",
+      "kategori": "Makanan",
+      "harga": 32000,
+      "stok": 20,
+      "deskripsi": "Makanan kucing dewasa rasa ikan tuna lezat kaya omega 3 & 6 untuk kesehatan bulu dan pencernaan.",
+      "ikon": "🐟"
+    },
+    {
+      "id": 2,
+      "nama_produk": "Royal Canin Mini",
+      "kategori": "Makanan",
+      "harga": 85000,
+      "stok": 15,
+      "deskripsi": "Nutrisi lengkap khusus anjing ras kecil (berat hingga 10 kg) untuk menjaga energi dan kesehatan gigi.",
+      "ikon": "🐶"
+    },
+    {
+      "id": 3,
+      "nama_produk": "Dental Bone",
+      "kategori": "Snack",
+      "harga": 28000,
+      "stok": 30,
+      "deskripsi": "Camilan pembersih karang gigi anjing dengan aroma alami yang disukai hewan peliharaan.",
+      "ikon": "🦴"
+    },
+    {
+      "id": 4,
+      "nama_produk": "Bola Kucing",
+      "kategori": "Mainan",
+      "harga": 18000,
+      "stok": 25,
+      "deskripsi": "Mainan bola interaktif dengan lonceng lembut untuk melatih kelincahan dan mengurangi stres kucing.",
+      "ikon": "🧶"
+    },
+    {
+      "id": 5,
+      "nama_produk": "Shampoo PetCare",
+      "kategori": "Perawatan",
+      "harga": 45000,
+      "stok": 12,
+      "deskripsi": "Sampo lembut anti-kutu dan jamur dengan ekstrak lidah buaya agar bulu halus, bersih, dan wangi.",
+      "ikon": "🧴"
+    },
+    {
+      "id": 6,
+      "nama_produk": "Kalung Anjing",
+      "kategori": "Aksesoris",
+      "harga": 35000,
+      "stok": 18,
+      "deskripsi": "Kalung nilon kuat dan nyaman dilengkapi gesper pengaman serta gantungan identitas hewan.",
+      "ikon": "🐕"
+    }
+  ],
+  "keranjang": [],
+  "pesanan": [],
+  "detail_pesanan": []
+}

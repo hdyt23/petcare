@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja — PetCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>Keranjang Belanja Anda</h2>
+        </div>
+
+        <div id="alert-root"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>Harga Satuan</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-body"></tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <a href="produk.html" class="btn btn-outline">← Lanjut Belanja</a>
+            <div id="checkout-summary"></div>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        (async function () {
+            await PetCare.init();
+            const sess = PetCare.requireCustomer();
+            if (!sess) return;
+            PetCare.renderCustomerNav("keranjang");
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("added")) {
+                document.getElementById("alert-root").innerHTML =
+                    `<div class="alert alert-success">Produk berhasil ditambahkan ke keranjang!</div>`;
+            }
+
+            function renderCart() {
+                const rows = PetCare.getCart(sess.user_id);
+                const body = document.getElementById("cart-body");
+                const summary = document.getElementById("checkout-summary");
+
+                if (rows.length === 0) {
+                    body.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Keranjang belanja masih kosong.</td></tr>`;
+                    summary.innerHTML = "";
+                    return;
+                }
+
+                let grandTotal = 0;
+                body.innerHTML = rows.map(item => {
+                    grandTotal += item.subtotal;
+                    return `
+                        <tr>
+                            <td>${PetCare.escapeHtml(item.ikon)} <strong>${PetCare.escapeHtml(item.nama_produk)}</strong></td>
+                            <td>${PetCare.formatRupiah(item.harga)}</td>
+                            <td>${item.jumlah}</td>
+                            <td><strong>${PetCare.formatRupiah(item.subtotal)}</strong></td>
+                            <td>
+                                <button type="button" class="btn btn-danger" data-remove="${item.kid}">Hapus</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+
+                body.querySelectorAll("[data-remove]").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        const kid = parseInt(this.getAttribute("data-remove"), 10);
+                        PetCare.removeCartItem(sess.user_id, kid);
+                        renderCart();
+                    });
+                });
+
+                summary.innerHTML = `
+                    <div style="text-align:right;">
+                        <p style="font-size:1.25rem; margin-bottom:10px;">
+                            Total Belanja: <strong style="color:var(--accent-dark);">${PetCare.formatRupiah(grandTotal)}</strong>
+                        </p>
+                        <a href="checkout.html" class="btn btn-accent">Lanjut ke Checkout →</a>
+                    </div>
+                `;
+            }
+
+            renderCart();
+        })();
+    </script>
+</body>
+</html>

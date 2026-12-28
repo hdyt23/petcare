@@ -1,0 +1,6 @@
+{
+  "name": "petcare-js-vercel",
+  "version": "1.0.0",
+  "description": "PetCare E-Commerce converted from PHP/MySQL to HTML, CSS, JavaScript, and JSON — ready to deploy on Vercel.",
+  "private": true
+}

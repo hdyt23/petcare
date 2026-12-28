@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk — PetCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <div class="container">
+        <a href="produk.html" style="display:inline-block; margin-bottom:16px; color:var(--primary); font-weight:600;">← Kembali ke Daftar Produk</a>
+        <div id="detail-content"></div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        (async function () {
+            await PetCare.init();
+            PetCare.renderCustomerNav("produk");
+
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get("id"), 10) || 0;
+            const produk = PetCare.getProductById(id);
+            const content = document.getElementById("detail-content");
+
+            if (!produk) {
+                content.innerHTML = `<div class="alert alert-danger">Produk tidak ditemukan.</div>`;
+                return;
+            }
+
+            const stok = parseInt(produk.stok, 10);
+            content.innerHTML = `
+                <div class="detail-box">
+                    <div class="detail-img">${PetCare.escapeHtml(produk.ikon)}</div>
+                    <div class="detail-info">
+                        <span class="badge-cat">${PetCare.escapeHtml(produk.kategori)}</span>
+                        <h1 style="font-size:2rem; margin:8px 0;">${PetCare.escapeHtml(produk.nama_produk)}</h1>
+                        <div class="card-price" style="font-size:1.6rem; margin-bottom:12px;">
+                            ${PetCare.formatRupiah(produk.harga)}
+                        </div>
+                        <p style="color:var(--text-muted); margin-bottom:18px;">${PetCare.escapeHtml(produk.deskripsi)}</p>
+                        <p style="margin-bottom:20px;"><strong>Sisa Stok:</strong> ${stok} unit</p>
+
+                        ${stok > 0 ? `
+                        <form id="add-cart-form" style="max-width:320px;">
+                            <div class="form-group">
+                                <label>Jumlah Pembelian</label>
+                                <input type="number" id="qty-input" class="form-control" value="1" min="1" max="${stok}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Tambah ke Keranjang</button>
+                        </form>
+                        ` : `
+                        <button class="btn" disabled style="background:#cbd5e1;">Stok Habis</button>
+                        `}
+                    </div>
+                </div>
+            `;
+
+            const form = document.getElementById("add-cart-form");
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const qty = parseInt(document.getElementById("qty-input").value, 10) || 1;
+                    PetCare.handleQuickAddToCart(produk.id, qty);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

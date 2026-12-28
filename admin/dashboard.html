@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — PetCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>Ringkasan Operasional PetCare</h2>
+        </div>
+
+        <div id="alert-root"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Jenis Produk</h3>
+                <div class="num" id="stat-produk">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Pesanan Masuk</h3>
+                <div class="num" id="stat-pesanan">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Pelanggan</h3>
+                <div class="num" id="stat-customer">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Pendapatan</h3>
+                <div class="num" style="font-size:1.5rem; color:var(--accent-dark);" id="stat-pendapatan">Rp 0</div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="tambah-produk.html" class="btn btn-primary">+ Tambah Produk Baru</a>
+            <a href="data-pesanan.html" class="btn btn-outline">Kelola Pesanan Masuk</a>
+            <button type="button" class="btn btn-danger" id="reset-demo-btn">Reset Data ke Awal (seed.json)</button>
+        </div>
+    </div>
+
+    <script>window.PETCARE_BASE = "../";</script>
+    <script src="../js/store.js"></script>
+    <script>
+        (async function () {
+            await PetCare.init();
+            if (!PetCare.requireAdmin()) return;
+            PetCare.renderAdminNav("dashboard");
+
+            function renderStats() {
+                const stats = PetCare.getAdminStats();
+                document.getElementById("stat-produk").textContent = stats.totalProduk;
+                document.getElementById("stat-pesanan").textContent = stats.totalPesanan;
+                document.getElementById("stat-customer").textContent = stats.totalCustomer;
+                document.getElementById("stat-pendapatan").textContent = PetCare.formatRupiah(stats.totalPendapatan);
+            }
+
+            renderStats();
+
+            document.getElementById("reset-demo-btn").addEventListener("click", async function () {
+                if (!confirm("Reset semua data produk, pesanan, dan pelanggan ke data awal (data/seed.json)?")) return;
+                await PetCare.resetDB();
+                renderStats();
+                document.getElementById("alert-root").innerHTML =
+                    `<div class="alert alert-success">Data berhasil dikembalikan ke data awal dari data/seed.json!</div>`;
+            });
+        })();
+    </script>
+</body>
+</html>

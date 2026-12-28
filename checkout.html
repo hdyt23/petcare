@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Pesanan — PetCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">🐾 Pet<span>Care</span></a>
+        <div class="nav-links">
+            <a href="keranjang.html">← Kembali ke Keranjang</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width:720px;">
+        <div class="section-header">
+            <h2>Konfirmasi & Checkout Pesanan</h2>
+        </div>
+
+        <div id="alert-root"></div>
+
+        <div class="card" style="padding:26px;">
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Nama Penerima</label>
+                    <input type="text" id="nama-penerima" class="form-control" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat Pengiriman Lengkap</label>
+                    <textarea id="alamat-kirim" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="metode-bayar" class="form-control" required>
+                        <option value="Transfer Bank (BCA / Mandiri / BRI)">Transfer Bank (BCA / Mandiri / BRI)</option>
+                        <option value="E-Wallet (GoPay / OVO / DANA)">E-Wallet (GoPay / OVO / DANA)</option>
+                        <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                    </select>
+                </div>
+
+                <div style="background:#f1f5f9; padding:16px; border-radius:8px; margin:20px 0;">
+                    <div style="display:flex; justify-content:space-between; font-size:1.15rem;">
+                        <span>Total Pembayaran:</span>
+                        <strong style="color:var(--primary-dark);" id="total-display">Rp 0</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="submit-btn">Buat Pesanan Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        (async function () {
+            await PetCare.init();
+            const sess = PetCare.requireCustomer();
+            if (!sess) return;
+
+            const cartItems = PetCare.getCart(sess.user_id);
+            const totalHarga = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+
+            document.getElementById("nama-penerima").value = sess.user_nama || "";
+            document.getElementById("alamat-kirim").value = sess.user_alamat || "";
+            document.getElementById("total-display").textContent = PetCare.formatRupiah(totalHarga);
+
+            if (totalHarga <= 0) {
+                document.getElementById("alert-root").innerHTML =
+                    `<div class="alert alert-danger">Keranjang belanja masih kosong. <a href="produk.html" style="text-decoration:underline; font-weight:700;">Belanja dulu</a>.</div>`;
+                document.getElementById("submit-btn").disabled = true;
+            }
+
+            document.getElementById("checkout-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (totalHarga <= 0) return;
+
+                const alamat = document.getElementById("alamat-kirim").value;
+                const metode = document.getElementById("metode-bayar").value;
+                const result = PetCare.createOrder(sess.user_id, alamat, metode);
+
+                if (result.ok) {
+                    window.location.href = "pesanan.html?success=1";
+                } else {
+                    document.getElementById("alert-root").innerHTML =
+                        `<div class="alert alert-danger">${PetCare.escapeHtml(result.error)}</div>`;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
