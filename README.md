@@ -1,7 +1,3 @@
-# PetCare — Versi JavaScript & JSON (Siap Deploy di Vercel)
-
-Aplikasi ini adalah hasil konversi dari **PetCare (PHP + MySQL)** ke **HTML + CSS + JavaScript + JSON** agar bisa langsung di-deploy di **Vercel** tanpa perlu server PHP atau database MySQL.
-
 ## Struktur Folder
 
 - `index.html` — Beranda & 4 produk unggulan
