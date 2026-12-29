@@ -15,7 +15,7 @@
 
 ## 📖 Deskripsi Proyek
 
-**PetCare** adalah aplikasi web *e-commerce* modern yang dirancang khusus untuk memenuhi kebutuhan pemilik dan pecinta hewan peliharaan (*pet lovers*), mulai dari makanan bernutrisi, camilan sehat, mainan interaktif, hingga perlengkapan perawatan dan aksesoris. Aplikasi ini merupakan hasil konversi dari **PetCare (PHP + MySQL)** ke **HTML + CSS + JavaScript + JSON** sehingga dapat langsung dijalankan dan di-deploy di **Vercel** tanpa memerlukan server backend PHP atau database MySQL.
+**PetCare** adalah aplikasi web *e-commerce* modern yang dirancang khusus untuk memenuhi kebutuhan pemilik dan pecinta hewan peliharaan (*pet lovers*), mulai dari makanan bernutrisi, camilan sehat, mainan interaktif, hingga perlengkapan perawatan dan aksesoris. Aplikasi ini menggunakan**HTML + CSS + JavaScript + JSON** sehingga dapat langsung dijalankan dan di-deploy di **Vercel** tanpa memerlukan server backend PHP atau database MySQL.
 
 ### 🎯 Latar Belakang & Tujuan
 
