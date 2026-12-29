@@ -9,7 +9,7 @@
 
 > Proyek Pengembangan Aplikasi Web E-Commerce Penjualan Kebutuhan Hewan Peliharaan Berbasis HTML5, CSS3, JavaScript (ES6+), dan JSON yang Siap Di-deploy di Vercel.
 
-🌐 **Kunjungi Live Demo:** https://petcare.vercel.app *(ganti dengan URL Vercel kamu)*
+🌐 **Kunjungi Live Demo:** https://petcare-plho.vercel.app/
 
 ---
 
@@ -114,11 +114,11 @@ Gunakan akun berikut untuk mencoba aplikasi:
 1. **Clone repositori proyek:**
 
    ```bash
-   git clone https://github.com/USERNAME/PetCare.git
-   cd PetCare
+   git clone https://github.com/hdyt23/petcare.git
+   cd petcare
    ```
 
-   *(Ganti `USERNAME/PetCare` dengan URL repositori GitHub kamu)*
+  
 
 2. **Jalankan local server:**
 
