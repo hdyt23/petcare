@@ -147,4 +147,4 @@ Gunakan akun berikut untuk mencoba aplikasi:
 
 ---
 
-<p align="center">Dibuat dengan 🐾 dan dedikasi oleh <b>Pecinta Hewan</b>.</p>
+
